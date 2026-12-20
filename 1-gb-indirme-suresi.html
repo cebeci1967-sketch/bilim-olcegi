@@ -1,0 +1,52 @@
+---
+layout: bilim
+tur: makale
+gun: "2026-12-20"
+tarih: "20 Aralık 2026"
+konu: "Teknoloji"
+title: "100 Mbps hızla 1 GB neden 10 saniyede inmiyor?"
+description: "Hız testinde 100 Mbps, indirme ekranında 12,5 MB/s görüyorsunuz. İki sayının nasıl aynı hızı anlattığını kendi dosyanızla hesaplayın."
+giris: "Otobüsün kalkmasına bir dakika var. Çevrimdışı izlemek istediğiniz filmin boyutu 1 GB. Telefonunuzdaki hız testi 100 Mbps gösteriyor. İndirme yolculuk başlamadan biter mi?"
+resim: "/bir-gigabayt.svg"
+alt: "1 GB dosyanın ideal indirme süresi 50 Mbps’de 160, 100 Mbps’de 80, 200 Mbps’de 40 saniye."
+kredi: "Grafik © Bilim Ölçeği, 2026. Bu yazı için hazırlanan özgün çizim. Tüm hakları saklıdır."
+---
+<p>Bir dakikanın sonunda, hız hiç düşmese bile filmin ancak dörtte üçü telefonunuzda olur. Kalan 250 MB için 20 saniye daha gerekir. Hesabın püf noktası, ekranda gördüğünüz küçük bir harfte saklı.</p>
+<h2>Küçük b ile büyük B arasındaki sekiz kat</h2>
+<p>Dosya boyutundaki büyük <strong>B</strong> baytı, Mbps içindeki küçük <strong>b</strong> biti gösterir. Bir bayt sekiz bitten oluşur. Hız testinin gösterdiği saniyede 100 megabiti sekize böldüğünüzde, indirme ekranındaki <strong>12,5 MB/s</strong> değerine ulaşırsınız. İki ekran aynı aktarımı farklı birimlerle anlatır.</p>
+<p>Burada ondalık birimleri kullanıyoruz. <a href="https://pml.nist.gov/cuu/Units/binary.html">ABD Ulusal Standartlar ve Teknoloji Enstitüsünün (NIST) birim tablosunda</a> 1 GB bir milyar bayt, yani 1.000 MB eder. Dosya yöneticinizde GiB yazıyorsa farklı bir birim görüyorsunuz. 1 GiB yaklaşık 1.074 MB eder.</p>
+<h2>Dosyanız kaç saniyede iner?</h2>
+<p>Dosyanın MB cinsinden boyutunu sekizle çarpın, sonucu Mbps cinsinden net hıza bölün. Film için işlem <strong>1.000 × 8 ÷ 100 = 80 saniye</strong>. Aşağıda hızı iki katına çıkarıp süreyi izleyin. Sonra dosya boyutunu da iki katına çıkarın.</p>
+<section class="calc" aria-label="İndirme süresi hesaplayıcısı">
+<label for="boyut">Dosya boyutu <output id="boyut-deger" for="boyut">1.000 MB</output></label>
+<input id="boyut" type="range" min="10" max="5000" value="1000" step="10" aria-label="Dosya boyutu, megabayt">
+<label for="hiz">Net indirme hızı <output id="hiz-deger" for="hiz">100 Mbps</output></label>
+<input id="hiz" type="range" min="5" max="1000" value="100" step="5" aria-label="Hız, megabit bölü saniye">
+<div class="result">Hesaplanan süre <output id="sure" for="boyut hiz" aria-live="polite">1 dk 20 sn</output></div>
+<small>Bu araç seçtiğiniz hızın sabit kaldığını varsayar. İnternet bağlantınızı ölçmez.</small>
+<noscript>Kaydırıcıları kullanabilmek için JavaScript gerekir. Yukarıdaki formülle süreyi hesaplayabilirsiniz.</noscript>
+</section>
+<script>
+(function(){
+  const sec = id => document.getElementById(id);
+  const boyut = sec("boyut"), hiz = sec("hiz");
+  const sayi = new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2});
+  function hesapla(){
+    const yuzdeBir = Math.round(800 * Number(boyut.value) / Number(hiz.value));
+    const dk = Math.floor(yuzdeBir / 6000);
+    const sn = yuzdeBir % 6000 / 100;
+    sec("boyut-deger").value = sayi.format(boyut.value) + " MB";
+    sec("hiz-deger").value = sayi.format(hiz.value) + " Mbps";
+    sec("sure").value = [(dk ? dk + " dk" : ""), (sn ? sayi.format(sn) + " sn" : "")].filter(Boolean).join(" ");
+  }
+  boyut.addEventListener("input",hesapla);
+  hiz.addEventListener("input",hesapla);
+  hesapla();
+})();
+</script>
+<h2>Telefonda 5G yazması süreyi belirler mi?</h2>
+<p>Kronos, <a href="https://kronos.web.tr/5g-internet-nedir-ve-hayatimiza-nasil-etki-edecek/">5G’nin günlük hayattaki kullanım alanlarını</a> anlatırken büyük dosya indirme ve çevrim içi oyun örneklerini yan yana getiriyor. Bu iki işte farklı sorular sorarız. Film için bir saniyede kaç bayt aldığımızı, oyunda ise tuşa bastıktan sonra karşılığını ne kadar çabuk gördüğümüzü merak ederiz.</p>
+<p>Örnekteki 100 Mbps’nin teknik bir karşılığı da var. <a href="https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2410-2017-PDF-E.pdf#page=5">Uluslararası Telekomünikasyon Birliği (ITU), M.2410 raporunun 4.3 bölümünde</a> yoğun kent koşullarını modelleyen bir 5G testinde kullanıcıların deneyimlediği indirme hızı için bu hedefi veriyor. Bu değer, tek bir telefonun her konumda alacağı hızı garanti etmiyor.</p>
+<p>Üstelik aktarım sırasında hız değişebilir. İlk 30 saniyede 100 Mbps ile 375 MB aldığınızı düşünün. Sonra hız 50 Mbps’ye düşerse kalan 625 MB için 100 saniye gerekir. Toplam süre 80 saniyeden <strong>130 saniyeye</strong> çıkar.</p>
+<h2>Yola çıkmadan önce neye bakmalı?</h2>
+<p>Otobüs örneğine dönelim. Bir dakikada 1 GB indirmek için gereken ortalama net hız yaklaşık <strong>133,3 Mbps</strong>. İndirme ekranı MB/s gösteriyorsa aynı eşik yaklaşık 16,7 MB/s. Bir sonraki yolculukta kalan dosya boyutunu o ekrandaki hıza bölerek kaç saniyeye ihtiyacınız olduğunu kendiniz kestirebilirsiniz.</p>

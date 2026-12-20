@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc" lang="tr">
+<title id="title">Bir gigabayt, üç farklı hız</title>
+<desc id="desc">Sabit net hız 50, 100 ve 200 Mbps olduğunda 1 GB için gereken süre sırayla 160, 80 ve 40 saniyedir. Çubukların uzunluğu süreyle orantılıdır.</desc>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="#fff" opacity=".10"/></pattern>
+<pattern id="stripe" width="14" height="14" patternTransform="rotate(25)" patternUnits="userSpaceOnUse"><rect width="7" height="14" fill="#132c41" opacity=".08"/></pattern>
+</defs>
+<rect width="960" height="560" fill="#102d40"/><rect width="960" height="560" fill="url(#dots)"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#fff">
+<text x="50" y="75" font-size="27" font-weight="bold" letter-spacing="3" fill="#80e6d2">VERİ AKTARIMI</text>
+<text x="48" y="151" font-size="58" font-weight="bold" letter-spacing="-1.8">1 GB kaç saniyede iner?</text>
+<g transform="translate(838 104)" fill="none" stroke-width="7" stroke-linecap="round"><circle r="56" stroke="#80e6d2"/><path d="M0 -73V-58M-13 -73H13M43 -43L53 -53" stroke="#80e6d2"/><path d="M0 -43 A43 43 0 0 1 37 21 L0 0Z" fill="#ffad69"/><path d="M0 0L37 21" stroke="#fff"/><circle r="6" fill="#fff"/></g>
+<g stroke="#b9d4da" opacity=".28" stroke-dasharray="5 6"><path d="M225 196V470"/><path d="M361 196V470"/><path d="M497 196V470"/><path d="M633 196V470"/><path d="M769 196V470"/></g>
+<g transform="translate(0 220)">
+<text x="194" y="39" text-anchor="end" font-size="32" font-weight="bold">50 Mbps</text>
+<rect x="225" width="544" height="54" rx="6" fill="#80e6d2"/><rect x="225" width="544" height="54" rx="6" fill="url(#stripe)"/>
+<text x="793" y="40" font-size="38" font-weight="bold">160 sn</text></g>
+<g transform="translate(0 310)">
+<text x="194" y="39" text-anchor="end" font-size="32" font-weight="bold">100 Mbps</text>
+<rect x="225" width="272" height="54" rx="6" fill="#ffad69"/><rect x="225" width="272" height="54" rx="6" fill="url(#stripe)"/>
+<text x="521" y="40" font-size="38" font-weight="bold">80 sn</text></g>
+<g transform="translate(0 400)">
+<text x="194" y="39" text-anchor="end" font-size="32" font-weight="bold">200 Mbps</text>
+<rect x="225" width="136" height="54" rx="6" fill="#80e6d2"/><rect x="225" width="136" height="54" rx="6" fill="url(#stripe)"/>
+<text x="385" y="40" font-size="38" font-weight="bold">40 sn</text></g>
+<path d="M50 485H910" stroke="#3c6070" stroke-width="2"/>
+<text x="50" y="531" font-size="26" fill="#d6e5ec">1 GB = 1.000 MB  ·  Sabit net hız varsayımı</text>
+</g></svg>

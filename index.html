@@ -1,0 +1,23 @@
+---
+layout: bilim
+baslangic: true
+title: "Bilim Ölçeği"
+description: "Gündelik sorulara gözlem, çizim ve küçük hesaplarla yanıt veren Türkçe bilim ve teknoloji blogu."
+---
+{% assign yazilar = site.pages | where: "tur", "makale" | sort: "gun" | reverse %}
+{% for yazi in yazilar %}
+{% if forloop.first %}
+<section class="latest" aria-labelledby="baslik">
+  <a class="cover" href="{{ yazi.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ yazi.resim | relative_url }}" alt="{{ yazi.alt | escape }}" width="960" height="560"></a>
+  <div><div class="meta"><b>{{ yazi.konu }}</b> <time datetime="{{ yazi.gun }}">{{ yazi.tarih }}</time></div>
+  <h1 id="baslik"><a href="{{ yazi.url | relative_url }}">{{ yazi.title | escape }}</a></h1>
+  <p>{{ yazi.description | escape }}</p>
+  <a class="go" href="{{ yazi.url | relative_url }}">Yazıyı oku <span aria-hidden="true">↗</span></a></div>
+</section>
+{% else %}
+{% if forloop.index == 2 %}<h2 class="ar">Önceki yazılar</h2><div class="archive">{% endif %}
+<a class="tile" href="{{ yazi.url | relative_url }}"><img loading="lazy" src="{{ yazi.resim | relative_url }}" alt="{{ yazi.alt | escape }}"><div class="meta"><b>{{ yazi.konu }}</b> {{ yazi.tarih }}</div><h3>{{ yazi.title | escape }}</h3><p>{{ yazi.description | escape }}</p></a>
+{% if forloop.last %}</div>{% endif %}
+{% endif %}
+{% endfor %}
+<aside id="hakkinda"><h2>Bir sayının peşinde</h2><p>Bilim Ölçeği’nde her yazı günlük hayattan bir soruyla başlar. Verileri bir çizimde yan yana getirir, hesabı adım adım kurarız. Son adım size kalır. Bir değeri değiştirin, tahmininizi sınayın.</p></aside>

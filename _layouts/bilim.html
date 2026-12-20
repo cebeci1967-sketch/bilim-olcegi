@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}{% if page.baslangic %} • Bilim ve teknoloji{% else %} | Bilim Ölçeği{% endif %}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="theme-color" content="#102d40">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Bilim Ölçeği">
+<meta property="og:description" content="{{ page.description | escape }}">
+{% if page.tur == "makale" %}<meta property="og:type" content="article">
+<meta property="og:image" content="{{ page.resim | absolute_url }}">
+<meta property="og:image:alt" content="{{ page.alt | escape }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":{{ page.gun | jsonify }},"inLanguage":"tr-TR","image":{{ page.resim | absolute_url | jsonify }},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }},"author":{"@type":"Organization","name":"Bilim Ölçeği","url":{{ '/' | absolute_url | jsonify }}}}</script>{% endif %}
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d40;--sub:#456171;--t:#00695e;--border:#d3dfde;--paper:#fbfaf5;--orange:#ea672a}
+html{color:var(--ink);background:var(--paper);font:18px/1.65 "Segoe UI",Arial,sans-serif}
+body,figure,h1,h2,h3,p{margin:0}
+a{color:var(--t);text-underline-offset:.17em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,input:focus-visible{outline:3px solid #eb7023;outline-offset:4px}
+img{width:100%;height:auto;display:block;border-radius:15px}
+.wrap{width:min(1140px,90vw);margin:auto}
+header,footer,nav,.brand,.meta,.go{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+header{padding:26px 0;border-bottom:1px solid var(--border)}
+.brand{gap:12px;font-size:1.55rem;letter-spacing:-.05em;font-weight:750}
+nav{gap:1.5rem;font-size:.89rem;font-weight:600}
+header a,h1 a,.tile{color:inherit;text-decoration:none}
+nav a:hover,h1 a:hover,.tile:hover h3{color:var(--t);text-decoration:underline}
+.latest{display:grid;grid-template-columns:1.18fr 1fr;gap:5%;align-items:center;padding:clamp(45px,7vw,87px) 0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;text-wrap:balance;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(2.05rem,4vw,3.1rem);margin:18px 0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:2.2rem 0 .9rem}
+h3{font-size:1.55rem;margin:12px 0}
+.meta{gap:16px;color:var(--sub);font-size:.83rem;font-weight:500}
+.meta b{border-left:4px solid var(--orange);padding-left:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t);font-size:.8rem}
+.go{width:max-content;gap:1rem;background:var(--ink);color:white;border-radius:40px;font-size:.95rem;font-weight:bold;padding:10px 21px;text-decoration:none;margin-top:24px}
+.go:hover{background:var(--t)}
+.go span{color:#80e6d2;font-size:1.22em}
+aside{display:grid;grid-template-columns:1fr 2fr;gap:34px;padding:42px 0 60px;border-top:1px solid var(--border)}
+aside h2{margin:0;font-size:1.65rem}
+aside p,.latest p,.tile p,.intro{color:var(--sub)}
+.ar{padding-top:46px;margin-top:0;border-top:1px solid var(--border)}
+.archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:40px;padding:16px 0 55px}
+.tile{max-width:520px}
+.tile img{aspect-ratio:12/7;object-fit:cover;margin-bottom:22px}
+.tile p{font-size:.95rem}
+footer{font-size:.85rem;color:var(--sub);border-top:1px solid var(--border);padding:24px 0 36px}
+article{margin:3.2rem auto;max-width:740px}
+article h1{font-size:clamp(2.2rem,5vw,3.35rem)}
+article p{margin:1.1rem 0;font-size:1.09rem;line-height:1.77}
+.intro{font-size:1.22rem;line-height:1.55}
+article figure{margin:1.9rem auto}
+figcaption{font-size:.81rem;color:var(--sub);margin:.6rem 0}
+.calc{background:#e1f2ef;padding:clamp(16px,4vw,32px);border-radius:18px;margin:1.6rem 0}
+.calc label,.calc .result{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.calc output{color:#065d56;font-variant-numeric:tabular-nums}
+.calc input{width:100%;margin:8px 0 20px;min-height:27px;accent-color:var(--t)}
+.result{padding-top:16px;border-top:1px solid #a2c5c0}
+.result output{font-size:1.6rem;font-weight:750;letter-spacing:-.03em}
+.calc small{display:block;margin-top:8px;color:var(--sub)}
+.return{border-top:1px solid var(--border);margin-top:2.4rem;padding-top:1.5rem}
+@media(max-width:860px){.latest,aside{grid-template-columns:1fr;gap:26px}.latest{padding:34px 0}.wrap{width:min(92vw,700px)}aside{gap:16px}article{margin:2rem auto}}
+@media(max-width:570px){html{font-size:16px}.brand{font-size:1.37rem;gap:7px}.brand svg{width:32px}header{padding:15px 0}nav{gap:14px}nav .all{display:none}h1,article h1{font-size:2.21rem}.wrap{width:89vw}.meta{gap:12px}article p{line-height:1.65}footer{flex-wrap:wrap}img{border-radius:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="{{ '/' | relative_url }}"><svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#102d40"/><path d="M12 31V24M20 31V17M28 31V21M36 31V14" stroke="#80e6d2" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="12" r="3.5" fill="#ffad69"/></svg>Bilim Ölçeği</a>
+<nav aria-label="Ana menü"><a class="all" href="{{ '/' | relative_url }}">Yazılar</a><a href="{{ '/' | relative_url }}#hakkinda">Hakkında</a></nav>
+</header>
+<main>
+{% if page.baslangic %}{{ content }}
+{% else %}
+<article>
+<div class="meta"><b>{{ page.konu }}</b><time datetime="{{ page.gun }}">{{ page.tarih }}</time></div>
+<h1>{{ page.title | escape }}</h1>
+<p class="intro">{{ page.giris | escape }}</p>
+<figure><img src="{{ page.resim | relative_url }}" alt="{{ page.alt | escape }}" width="960" height="560"><figcaption>{{ page.kredi }}</figcaption></figure>
+{{ content }}
+<div class="return"><a href="{{ '/' | relative_url }}">← Tüm yazılar</a></div>
+</article>
+{% endif %}
+</main>
+<footer><span>© Bilim Ölçeği</span><a href="#">Yukarı dön ↑</a></footer>
+</div>
+</body>
+</html>
